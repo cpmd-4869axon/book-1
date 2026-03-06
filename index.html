@@ -4,22 +4,20 @@
     <title></title>
   </head>
   <body>
-    <input type="file" id="user-file">
+    <input type="file" id="fileInput">
+    <div id="preview"/>
 
     <script>
-      fileInput.addListener('change', (event) => {
-        const [file] = event.target.files;
-        const reader = new FileReader();
+      const input = document.getElementById('fileInput');
+      const display = document.getElementById('preview');
 
-        reader.onload = (e) => {
-          console.log(e.target.result);
-          document.body.append(e.target.result);
-        };
+      input.onchange = (e) => {
+        const file = e.target.files[0];
 
         if (file) {
-          reader.readAsText(file);
+          display.innerHTML = `<img src="${URL.createObjectURL(file)}" width="300">`;
         }
-      });
+      };
     </script>
   </body>
 </html>
