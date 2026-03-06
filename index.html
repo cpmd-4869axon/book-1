@@ -4,6 +4,22 @@
     <title></title>
   </head>
   <body>
-    <input type="file" name="user-file">
+    <input type="file" id="user-file">
+
+    <script>
+      fileInput.addListener('change', (event) => {
+        const [file] = event.target.files;
+        const reader = new FileReader();
+
+        reader.onload = (e) => {
+          console.log(e.target.result);
+          document.body.append(e.target.result);
+        };
+
+        if (file) {
+          reader.readAsText(file);
+        }
+      });
+    </script>
   </body>
 </html>
